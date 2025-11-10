@@ -10,6 +10,8 @@ $action = $esEdicion ? 'actualizar' : 'crear';
 
 $valNombre = $esEdicion ? $producto->nombre : '';
 $valPrecio = $esEdicion ? (string)$producto->precio : '';
+$valStock = $esEdicion ? (string)$producto->stock : '';
+$valDescripcion = $esEdicion ? $producto->descripcion : '';
 $valId     = $esEdicion ? (int)$producto->getId() : 0;
 ?>
 <h2 class="text-success text-center mt-4"><?= htmlspecialchars($titulo) ?></h2>
@@ -36,6 +38,17 @@ $valId     = $esEdicion ? (int)$producto->getId() : 0;
            value="<?= htmlspecialchars($valPrecio) ?>">
   </div>
 
+  <div class="mb-3">
+    <label class="form-label">Stock</label>
+    <input class="form-control" name="stock" type="number" min="0" required
+           value="<?= htmlspecialchars($valStock) ?>">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Descripcion</label>
+    <input class="form-control" name="descripcion" maxlength="255" required
+           value="<?= htmlspecialchars($valDescripcion) ?>">
+  </div>
   <div class="d-flex gap-2">
     <button class="btn btn-primary" type="submit"><?= $esEdicion ? 'Guardar cambios' : 'Crear producto' ?></button>
     <a class="btn btn-secondary" href="index.php?p=contenido">Cancelar</a>

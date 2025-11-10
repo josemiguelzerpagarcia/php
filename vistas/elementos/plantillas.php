@@ -215,7 +215,9 @@ function mostrarListadoProductos(?array $auth): string {
                 <thead class='table-primary'>
                   <tr>
                     <th>Producto</th>
-                    <th>Precio (€)</th>";
+                    <th>Precio (€)</th>
+                    <th>stock</th>
+                    <th>Descripcion</th>";
 
     if ($esManager) {
         $html .= "<th>Acciones</th>";
@@ -228,16 +230,21 @@ function mostrarListadoProductos(?array $auth): string {
     foreach ($productos as $p) {
         $nombreProd = htmlspecialchars($p->nombre);
         $precio = number_format($p->precio, 2, ',', '.');
+        $stock = ($p->stock);
+        $descripcion = htmlspecialchars($p->nombre);
 
         $html .= "<tr>
                     <td>{$nombreProd}</td>
-                    <td>{$precio}</td>";
+                    <td>{$precio}</td>
+                    <td>{$stock}</td>
+                    <td>{$descripcion}</td>";
 
         if ($esManager) {
             $id = htmlspecialchars($p->getId());
             $html .= "<td>
                         <a href='producto_editar.php?id={$id}' class='btn btn-sm btn-warning'>✏️ Editar</a>
                         <a href='producto_eliminar.php?id={$id}' class='btn btn-sm btn-danger' onclick='return confirm(\"¿Seguro que deseas eliminar este producto?\");'>🗑️ Eliminar</a>
+                        <a href='' class='btn btn-sm btn-warning'>✏️ Ver detalles</a>
                       </td>";
         }
 
